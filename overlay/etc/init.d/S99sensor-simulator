@@ -1,0 +1,35 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        if [ -f /var/run/sensor_simulator.pid ] &&
+           kill -0 "$(cat /var/run/sensor_simulator.pid)" 2>/dev/null; then
+            echo "Sensor simulator already running."
+            exit 0
+        fi
+
+        echo "Starting sensor simulator..."
+        /usr/bin/sensor_simulator.py >/tmp/sensor_simulator.log 2>&1 &
+        echo $! >/var/run/sensor_simulator.pid
+        ;;
+
+    stop)
+        if [ -f /var/run/sensor_simulator.pid ]; then
+            kill "$(cat /var/run/sensor_simulator.pid)" 2>/dev/null
+            rm -f /var/run/sensor_simulator.pid
+            echo "Sensor simulator stopped."
+        fi
+        ;;
+
+    restart)
+        "$0" stop
+        "$0" start
+        ;;
+
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit 0
