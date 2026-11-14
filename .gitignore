@@ -1,0 +1,6 @@
+# Local dashboard backup
+overlay/var/www/index.html.backup
+
+# Python cache files
+__pycache__/
+*.py[cod]
