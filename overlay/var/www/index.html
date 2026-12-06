@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embedded Linux | Control Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #111a2b;
+    --panel-light: #162238;
+    --border: rgba(148,163,184,0.12);
+    --text: #f1f5f9;
+    --muted: #8998ad;
+    --cyan: #38d9f5;
+    --purple: #a78bfa;
+    --green: #34d399;
+    --orange: #fbbf24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(56,217,245,0.09), transparent 35%),
+        radial-gradient(ellipse at 90% 10%, rgba(167,139,250,0.08), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 45px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 8px 30px rgba(6,182,212,0.2);
+}
+
+.brand h1 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.platform {
+    color: var(--muted);
+    font-size: 12px;
+    background: var(--panel);
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.live-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: var(--green);
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.18);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.4; }
+}
+
+/* INTRO */
+
+.welcome {
+    margin: 38px 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.clock {
+    color: var(--muted);
+    font-size: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 10px;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 35px 0 17px;
+}
+
+.section-heading h3 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: linear-gradient(145deg, rgba(22,34,56,0.96), rgba(15,24,40,0.96));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 23px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56,217,245,0.35);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.cyan-bg { background: rgba(56,217,245,0.12); }
+.purple-bg { background: rgba(167,139,250,0.12); }
+.green-bg { background: rgba(52,211,153,0.12); }
+.orange-bg { background: rgba(251,191,36,0.12); }
+
+.value {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 19px 0 7px;
+    color: var(--text);
+    transition: color 0.3s;
+}
+
+.cyan { color: var(--cyan); }
+.purple { color: var(--purple); }
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+
+.info {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* PROGRESS */
+
+.bar {
+    height: 6px;
+    width: 100%;
+    background: rgba(148,163,184,0.13);
+    border-radius: 10px;
+    margin-top: 17px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    background: linear-gradient(90deg, #06b6d4, #38d9f5);
+}
+
+.purple-progress {
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+}
+
+.green-progress {
+    background: linear-gradient(90deg, #059669, #34d399);
+}
+
+/* SENSOR CARDS */
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.sensor-card {
+    background: linear-gradient(145deg, rgba(22,34,56,0.96), rgba(15,24,40,0.96));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    transition: 0.25s;
+}
+
+.sensor-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(167,139,250,0.4);
+}
+
+.sensor-description {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sensor-description h4 {
+    font-size: 14px;
+}
+
+.sensor-description p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.sensor-value {
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 23px;
+    letter-spacing: -1px;
+}
+
+.simulated {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: rgba(251,191,36,0.09);
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.sensor-bar {
+    height: 5px;
+    background: rgba(148,163,184,0.13);
+    border-radius: 10px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.sensor-progress {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    background: linear-gradient(90deg, #059669, #34d399);
+}
+
+/* SYSTEM INFORMATION */
+
+.system-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.system-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.system-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.system-row:last-child {
+    border-bottom: none;
+}
+
+.system-row span:first-child {
+    color: var(--muted);
+}
+
+.system-row span:last-child {
+    font-weight: 600;
+    color: var(--cyan);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 45px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#status {
+    color: var(--green);
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .container { padding: 25px; }
+    .grid, .sensor-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+    .container { padding: 18px; }
+    .grid, .sensor-grid, .system-grid { grid-template-columns: 1fr; }
+    .welcome h2 { font-size: 23px; }
+    .brand h1 { font-size: 16px; }
+    .header-right { width: 100%; }
+    .platform { flex: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="brand">
+        <div class="logo">EL</div>
+        <div>
+            <h1>Embedded Linux</h1>
+            <p>INTELLIGENT MONITORING PLATFORM</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <div class="platform">ARM VExpress · Buildroot · QEMU</div>
+        <div class="live-badge">
+            <span class="dot"></span>
+            LIVE MONITORING
+        </div>
+    </div>
+</header>
+
+<section class="welcome">
+    <div>
+        <h2>System Overview</h2>
+        <p>Real-time monitoring of your embedded ARM virtual platform.</p>
+    </div>
+    <div class="clock" id="updated">Waiting for data...</div>
+</section>
+
+<div class="section-heading">
+    <h3>System Performance</h3>
+    <span> / Live system metrics</span>
+</div>
+
+<section class="grid">
+
+    <div class="card">
+        <div class="card-top">
+            <span class="card-label">CPU Usage</span>
+            <div class="icon cyan-bg">⚡</div>
+        </div>
+        <div class="value cyan" id="cpu">--%</div>
+        <div class="info">Processor utilization</div>
+        <div class="bar">
+            <div class="progress" id="cpuBar"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-top">
+            <span class="card-label">Memory Usage</span>
+            <div class="icon purple-bg">▦</div>
+        </div>
+        <div class="value purple" id="memory">--%</div>
+        <div class="info" id="memoryInfo">Loading memory...</div>
+        <div class="bar">
+            <div class="progress purple-progress" id="memoryBar"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-top">
+            <span class="card-label">System Uptime</span>
+            <div class="icon green-bg">◷</div>
+        </div>
+        <div class="value green" id="uptime" style="font-size:25px">--</div>
+        <div class="info">Time since system startup</div>
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <h3>Sensor Monitoring</h3>
+    <span> / Simulated sensor readings</span>
+</div>
+
+<section class="sensor-grid">
+
+    <div class="sensor-card">
+        <div class="sensor-description">
+            <div class="icon orange-bg">🌡</div>
+            <div>
+                <h4>Temperature</h4>
+                <p>Environmental measurement</p>
+            </div>
+        </div>
+        <div class="sensor-value orange" id="temperature">-- °C</div>
+        <span class="simulated">SIMULATED SENSOR</span>
+    </div>
+
+    <div class="sensor-card">
+        <div class="sensor-description">
+            <div class="icon cyan-bg">◎</div>
+            <div>
+                <h4>Distance</h4>
+                <p>Proximity measurement</p>
+            </div>
+        </div>
+        <div class="sensor-value cyan" id="distance">-- cm</div>
+        <span class="simulated">SIMULATED SENSOR</span>
+    </div>
+
+    <div class="sensor-card">
+        <div class="sensor-description">
+            <div class="icon green-bg">▰</div>
+            <div>
+                <h4>Battery Level</h4>
+                <p>Simulated power monitoring</p>
+            </div>
+        </div>
+        <div class="sensor-value green" id="battery">--%</div>
+        <div class="sensor-bar">
+            <div class="sensor-progress" id="batteryBar"></div>
+        </div>
+        <span class="simulated">SIMULATED SENSOR</span>
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <h3>Platform Information</h3>
+    <span> / System details</span>
+</div>
+
+<section class="system-grid">
+
+    <div class="system-card">
+        <div class="card-label">System Information</div>
+        <div class="system-row">
+            <span>Hostname</span>
+            <span id="hostname">--</span>
+        </div>
+        <div class="system-row">
+            <span>Architecture</span>
+            <span id="architecture">--</span>
+        </div>
+        <div class="system-row">
+            <span>Platform</span>
+            <span>ARM Virtual Platform</span>
+        </div>
+    </div>
+
+    <div class="system-card">
+        <div class="card-label">Connection Information</div>
+        <div class="system-row">
+            <span>Monitoring Status</span>
+            <span id="status">Connecting...</span>
+        </div>
+        <div class="system-row">
+            <span>Web Server</span>
+            <span>Lighttpd</span>
+        </div>
+        <div class="system-row">
+            <span>Virtualization</span>
+            <span>QEMU</span>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <span>Embedded Linux Monitoring Platform</span>
+    <span>Designed with Buildroot & QEMU · ARMv7</span>
+</footer>
+
+</div>
+
+<script>
+
+function formatUptime(seconds) {
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor((seconds % 86400) / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    return `${days}d ${hours}h ${minutes}m ${secs}s`;
+}
+
+async function updateDashboard() {
+    try {
+        const response = await fetch('/cgi-bin/status.sh?t=' + Date.now());
+
+        if (!response.ok) {
+            throw new Error('HTTP error: ' + response.status);
+        }
+
+        const data = await response.json();
+
+        const cpu = Math.max(0, Math.min(100, Number(data.cpu_usage_percent)));
+        const memory = Math.max(0, Math.min(100, Number(data.memory_usage_percent)));
+
+        document.getElementById('cpu').textContent = cpu + '%';
+        document.getElementById('cpuBar').style.width = cpu + '%';
+
+        document.getElementById('memory').textContent = memory + '%';
+        document.getElementById('memoryBar').style.width = memory + '%';
+
+        document.getElementById('memoryInfo').textContent =
+            'Available: ' + (data.memory_available_kb / 1024).toFixed(1) + ' MB';
+
+        document.getElementById('uptime').textContent =
+            formatUptime(data.uptime_seconds);
+
+        document.getElementById('hostname').textContent = data.hostname;
+        document.getElementById('architecture').textContent = data.architecture;
+
+        document.getElementById('status').textContent =
+            'Connected · Monitoring Active';
+
+        document.getElementById('updated').textContent =
+            'Last updated · ' + new Date().toLocaleTimeString();
+
+    } catch (error) {
+        document.getElementById('status').textContent =
+            'Connection error';
+        console.error('Dashboard update error:', error);
+    }
+}
+
+async function updateSensors() {
+    try {
+        const response = await fetch('/sensors.json?t=' + Date.now(), {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error('HTTP error: ' + response.status);
+        }
+
+        const data = await response.json();
+
+        document.getElementById('temperature').textContent =
+            data.temperature_c.toFixed(2) + ' °C';
+
+        document.getElementById('distance').textContent =
+            data.distance_cm.toFixed(2) + ' cm';
+
+        document.getElementById('battery').textContent =
+            data.battery_percent.toFixed(2) + '%';
+
+        document.getElementById('batteryBar').style.width =
+            Math.max(0, Math.min(100, data.battery_percent)) + '%';
+
+    } catch (error) {
+        console.error('Sensor update error:', error);
+    }
+}
+
+updateDashboard();
+updateSensors();
+
+setInterval(updateDashboard, 2000);
+setInterval(updateSensors, 2000);
+
+</script>
+
+</body>
+</html>
