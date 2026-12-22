@@ -1,0 +1,9 @@
+* text=auto
+# Files that run on the target must keep Unix line endings, or the shebang breaks
+*.sh text eol=lf
+*.py text eol=lf
+overlay/etc/init.d/* text eol=lf
+overlay/etc/lighttpd/** text eol=lf
+configs/* text eol=lf
+*.png binary
+*.jpg binary

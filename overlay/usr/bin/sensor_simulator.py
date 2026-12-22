@@ -9,7 +9,9 @@ temperature = 24.0
 distance = 50.0
 battery = 100.0
 
-output_file = "/var/www/sensors.json"
+# The default is the path used on the target; SENSOR_OUTPUT lets the
+# simulator run on a development machine (see tools/preview_dashboard.py).
+output_file = os.environ.get("SENSOR_OUTPUT", "/var/www/sensors.json")
 
 print("Starting simulated sensor system...")
 

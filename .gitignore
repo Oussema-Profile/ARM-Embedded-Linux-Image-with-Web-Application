@@ -4,3 +4,18 @@ overlay/var/www/index.html.backup
 # Python cache files
 __pycache__/
 *.py[cod]
+.pytest_cache/
+
+# Buildroot output if the tree is built inside this folder
+buildroot-*/
+output/
+dl/
+
+# Runtime data
+sensors.json
+
+# Virtual environments and OS files
+.venv/
+venv/
+.DS_Store
+Thumbs.db
