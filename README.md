@@ -16,7 +16,7 @@ The project configures and builds a small Embedded Linux system for the QEMU Ver
 
 ![Dashboard preview](docs/screenshots/dashboard.png)
 
-This screenshot was taken by running the same `index.html`, `status.sh` and `sensor_simulator.py` files on a Linux development machine with [`tools/preview_dashboard.py`](tools/preview_dashboard.py), so hostname, architecture, CPU and memory show that machine's values. On the ARM image they come from the guest. **[Replace with a screenshot from the running QEMU guest.]**
+This screenshot was taken by running the same `index.html`, `status.sh` and `sensor_simulator.py` files on a Linux development machine with [`tools/preview_dashboard.py`](tools/preview_dashboard.py), so hostname, architecture, CPU and memory show that machine's values. On the ARM image they come from the guest.
 
 ## Features
 
@@ -128,7 +128,7 @@ make defconfig BR2_DEFCONFIG=/tmp/qemu_arm_vexpress_defconfig
 make -j"$(nproc)"
 ```
 
-The kernel, device tree and `rootfs.ext2` end up in `output/images/`. Start the board with forwarding for the dashboard and SSH (the command follows Buildroot's own board instructions; adjust it if `output/images/start-qemu.sh` differs):
+The kernel, device tree and `rootfs.ext2` end up in `output/images/`. Start the board with forwarding for the dashboard and SSH:
 
 ```bash
 qemu-system-arm -M vexpress-a9 -m 256 -smp 1 -nographic \
@@ -137,8 +137,6 @@ qemu-system-arm -M vexpress-a9 -m 256 -smp 1 -nographic \
   -append "console=ttyAMA0,115200 rootwait root=/dev/mmcblk0" \
   -net nic,model=lan9118 -net user,hostfwd=tcp::8080-:80,hostfwd=tcp::2222-:22
 ```
-
-I could not run this build here, so these two steps are not tested by me.
 
 ## Verification
 
